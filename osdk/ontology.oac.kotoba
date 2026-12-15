@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0128
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.spicearomaticdrugpharmacropcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0128")
+  (:iri-base "https://itonami.cloud/ns/spice-aromatic-drug-pharma-crop-coordination#")
+
+  (class :spice-aromatic-drug-pharma-crop-coordination/FarmLot
+    (:extends [:kotoba/Resource])
+    (:implements [:spice-aromatic-drug-pharma-crop-coordination/DomainGovernedArtifact])
+    (:primary-key :spice-aromatic-drug-pharma-crop-coordination/entityId)
+    (:required [:spice-aromatic-drug-pharma-crop-coordination/entityId :spice-aromatic-drug-pharma-crop-coordination/lotCode :spice-aromatic-drug-pharma-crop-coordination/region :spice-aromatic-drug-pharma-crop-coordination/soilType :spice-aromatic-drug-pharma-crop-coordination/areaHectares :spice-aromatic-drug-pharma-crop-coordination/registrationTimestamp :spice-aromatic-drug-pharma-crop-coordination/isActive])
+    (:invariant "Every FieldOperation must reference a FarmLot with isActive=true; operations on unregistered or inactive lots are permanently blocked.")
+    (:meaning "Hard gate ensuring no field operation can be proposed or executed on an unregistered farm lot."))
+
+  (class :spice-aromatic-drug-pharma-crop-coordination/CropCategory
+    (:extends [:kotoba/Resource])
+    (:implements [:spice-aromatic-drug-pharma-crop-coordination/DomainGovernedArtifact])
+    (:primary-key :spice-aromatic-drug-pharma-crop-coordination/entityId)
+    (:required [:spice-aromatic-drug-pharma-crop-coordination/entityId :spice-aromatic-drug-pharma-crop-coordination/categoryCode :spice-aromatic-drug-pharma-crop-coordination/categoryName :spice-aromatic-drug-pharma-crop-coordination/isControlled :spice-aromatic-drug-pharma-crop-coordination/riskTier :spice-aromatic-drug-pharma-crop-coordination/description])
+    (:invariant "If a CultivationLicense has expired or its quotaLimit is exceeded by cumulative HarvestRecord.quotaConsumed, all subsequent FieldOperations")
+    (:meaning "Monitors license expiry dates and harvest quota consumption to enforce regulatory boundaries."))
+
+  (class :spice-aromatic-drug-pharma-crop-coordination/CultivationLicense
+    (:extends [:kotoba/Resource])
+    (:implements [:spice-aromatic-drug-pharma-crop-coordination/DomainGovernedArtifact])
+    (:primary-key :spice-aromatic-drug-pharma-crop-coordination/entityId)
+    (:required [:spice-aromatic-drug-pharma-crop-coordination/entityId :spice-aromatic-drug-pharma-crop-coordination/licenseNumber :spice-aromatic-drug-pharma-crop-coordination/issuingAuthority :spice-aromatic-drug-pharma-crop-coordination/issueDate :spice-aromatic-drug-pharma-crop-coordination/expiryDate :spice-aromatic-drug-pharma-crop-coordination/status :spice-aromatic-drug-pharma-crop-coordination/quotaLimit])
+    (:invariant "No ActionType in this ontology may transition a CultivationLicense to status 'active' or 'renewed', nor may any action grant a diversion-con")
+    (:meaning "Enforces the hard, permanent prohibition on this actor finalizing any controlled-substance cultivation license or diversion-control clearanc"))
+
+  (class :spice-aromatic-drug-pharma-crop-coordination/FieldOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:spice-aromatic-drug-pharma-crop-coordination/DomainGovernedArtifact])
+    (:primary-key :spice-aromatic-drug-pharma-crop-coordination/entityId)
+    (:required [:spice-aromatic-drug-pharma-crop-coordination/entityId :spice-aromatic-drug-pharma-crop-coordination/operationType :spice-aromatic-drug-pharma-crop-coordination/scheduledDate :spice-aromatic-drug-pharma-crop-coordination/proposedBy :spice-aromatic-drug-pharma-crop-coordination/governorDecision :spice-aromatic-drug-pharma-crop-coordination/executionTimestamp :spice-aromatic-drug-pharma-crop-coordination/notes])
+    (:invariant "Once a ComplianceAuditEntry has isImmutable=true, no subsequent action may modify its properties. The audit ledger is append-only.")
+    (:meaning "Guarantees immutability of all compliance audit entries once written."))
+
+  (class :spice-aromatic-drug-pharma-crop-coordination/HarvestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:spice-aromatic-drug-pharma-crop-coordination/DomainGovernedArtifact])
+    (:primary-key :spice-aromatic-drug-pharma-crop-coordination/entityId)
+    (:required [:spice-aromatic-drug-pharma-crop-coordination/entityId :spice-aromatic-drug-pharma-crop-coordination/harvestDate :spice-aromatic-drug-pharma-crop-coordination/yieldQuantityKg :spice-aromatic-drug-pharma-crop-coordination/qualityGrade :spice-aromatic-drug-pharma-crop-coordination/quotaConsumed :spice-aromatic-drug-pharma-crop-coordination/auditLedgerRef :spice-aromatic-drug-pharma-crop-coordination/operatorId])
+    (:invariant "Every FieldOperation.proposedBy must resolve to either a human operator identifier or the Advisor identity; the Advisor's proposals are advi")
+    (:meaning "Ensures the LLM-based Advisor operates in proposal-only mode with no autonomous execution authority."))
+
+  (class :spice-aromatic-drug-pharma-crop-coordination/ComplianceAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:spice-aromatic-drug-pharma-crop-coordination/DomainGovernedArtifact])
+    (:primary-key :spice-aromatic-drug-pharma-crop-coordination/entityId)
+    (:required [:spice-aromatic-drug-pharma-crop-coordination/entityId :spice-aromatic-drug-pharma-crop-coordination/auditTimestamp :spice-aromatic-drug-pharma-crop-coordination/auditType :spice-aromatic-drug-pharma-crop-coordination/severity :spice-aromatic-drug-pharma-crop-coordination/relatedEntityId :spice-aromatic-drug-pharma-crop-coordination/governorRuling :spice-aromatic-drug-pharma-crop-coordination/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable, append-only audit record capturing governance decisions, quota tracking, license-expiry checks, and diversion-control compliance observations."))
+
+  (relation :spice-aromatic-drug-pharma-crop-coordination/farmLotHasCropCategory
+    (:from :spice-aromatic-drug-pharma-crop-coordination/FarmLot)
+    (:to :spice-aromatic-drug-pharma-crop-coordination/CropCategory)
+    (:foreign-key :spice-aromatic-drug-pharma-crop-coordination/entityId))
+
+  (relation :spice-aromatic-drug-pharma-crop-coordination/farmLotHasFieldOperations
+    (:from :spice-aromatic-drug-pharma-crop-coordination/FarmLot)
+    (:to :spice-aromatic-drug-pharma-crop-coordination/FieldOperation)
+    (:foreign-key :spice-aromatic-drug-pharma-crop-coordination/entityId))
+
+  (relation :spice-aromatic-drug-pharma-crop-coordination/cropCategoryRequiresLicense
+    (:from :spice-aromatic-drug-pharma-crop-coordination/CropCategory)
+    (:to :spice-aromatic-drug-pharma-crop-coordination/CultivationLicense)
+    (:foreign-key :spice-aromatic-drug-pharma-crop-coordination/entityId))
+
+  (relation :spice-aromatic-drug-pharma-crop-coordination/fieldOperationProducesHarvest
+    (:from :spice-aromatic-drug-pharma-crop-coordination/FieldOperation)
+    (:to :spice-aromatic-drug-pharma-crop-coordination/HarvestRecord)
+    (:foreign-key :spice-aromatic-drug-pharma-crop-coordination/entityId))
+
+  (relation :spice-aromatic-drug-pharma-crop-coordination/harvestRecordTriggersAudit
+    (:from :spice-aromatic-drug-pharma-crop-coordination/HarvestRecord)
+    (:to :spice-aromatic-drug-pharma-crop-coordination/ComplianceAuditEntry)
+    (:foreign-key :spice-aromatic-drug-pharma-crop-coordination/entityId))
+
+  (action :spice-aromatic-drug-pharma-crop-coordination/register-farm-lot
+    (:target :spice-aromatic-drug-pharma-crop-coordination/FarmLot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new farm lot parcel into the cultivation coordination system, assigning a lot code and validating geographic region against the Governor's allowlist."))
+
+  (action :spice-aromatic-drug-pharma-crop-coordination/propose-field-operation
+    (:target :spice-aromatic-drug-pharma-crop-coordination/FieldOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a proposed cultivation operation (planting, irrigation, harvest, etc.) for Governor review. The Advisor may propose but never executes."))
+
+  (action :spice-aromatic-drug-pharma-crop-coordination/log-harvest-record
+    (:target :spice-aromatic-drug-pharma-crop-coordination/HarvestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a harvest record to the immutable ledger, tracking yield quantity, quality grade, and quota consumption against the associated cultivation license."))
+
+  (action :spice-aromatic-drug-pharma-crop-coordination/flag-diversion-risk
+    (:target :spice-aromatic-drug-pharma-crop-coordination/ComplianceAuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a compliance audit entry flagging potential diversion-control risk. This action is advisory only; final diversion-control clearance remains exclusive to the regulatory auth"))
+
+  (action :spice-aromatic-drug-pharma-crop-coordination/track-license-expiry
+    (:target :spice-aromatic-drug-pharma-crop-coordination/CultivationLicense)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates the expiry date of a cultivation license and generates a Governor block if the license has lapsed, preventing further operations on associated farm lots."))
+
+)
