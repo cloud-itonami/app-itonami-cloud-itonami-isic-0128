@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace flagDiversionRisk {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    auditTimestamp: {
-      displayName: 'AuditTimestamp';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    auditType: {
-      displayName: 'AuditType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,12 +47,6 @@ export namespace flagDiversionRisk {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,28 +59,34 @@ export namespace flagDiversionRisk {
       nullable: false;
       type: 'string';
     };
-    governorRuling: {
-      displayName: 'GovernorRuling';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isImmutable: {
-      displayName: 'IsImmutable';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    relatedEntityId: {
-      displayName: 'RelatedEntityId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    severity: {
-      displayName: 'Severity';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +104,34 @@ export namespace flagDiversionRisk {
   };
 
   /**
-   * Creates a compliance audit entry flagging potential diversion-control risk. This action is advisory only; final diversion-control clearance remains exclusive to the regulatory auth
+   * Deterministically register a ISIC-0128 concept node from the official codebook.
    */
   export interface Params {
-    readonly auditTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly auditType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorRuling?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isImmutable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly relatedEntityId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly severity: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace flagDiversionRisk {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a compliance audit entry flagging potential diversion-control risk. This action is advisory only; final diversion-control clearance remains exclusive to the regulatory auth
+     * Deterministically register a ISIC-0128 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: flagDiversionRisk.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<flagDiversionRisk.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a compliance audit entry flagging potential diversion-control risk. This action is advisory only; final diversion-control clearance remains exclusive to the regulatory auth
+ * Deterministically register a ISIC-0128 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} auditTimestamp
- * @param {ActionParam.PrimitiveType<"string">} auditType
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorRuling]
- * @param {ActionParam.PrimitiveType<"boolean">} [isImmutable]
- * @param {ActionParam.PrimitiveType<"string">} [relatedEntityId]
- * @param {ActionParam.PrimitiveType<"string">} severity
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface flagDiversionRisk extends ActionDefinition<flagDiversionRisk.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'flagDiversionRisk';
-    description: 'Creates a compliance audit entry flagging potential diversion-control risk. This action is advisory only; final diversion-control clearance remains exclusive to the regulatory auth';
-    displayName: 'Flag Diversion Risk';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-0128 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ComplianceAuditEntry: {
+      Isic0128ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: flagDiversionRisk.ParamsDefinition;
-    rid: 'ri.action.flag-diversion-risk';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'flag-diversion-risk';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: flagDiversionRisk.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'flagDiversionRisk';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'flag-diversion-risk';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const flagDiversionRisk: flagDiversionRisk = {
-  apiName: 'flagDiversionRisk',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'flag-diversion-risk',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

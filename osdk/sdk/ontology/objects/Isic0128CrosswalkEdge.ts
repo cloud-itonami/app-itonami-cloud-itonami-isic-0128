@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FarmLot } from './FarmLot.js';
-import type { CultivationLicense } from './CultivationLicense.js';
+import type { Isic0128ConceptNode } from './Isic0128ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CropCategory {
+export namespace Isic0128CrosswalkEdge {
   export type PropertyKeys =
-    | 'categoryCode'
-    | 'categoryName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'description'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isControlled'
-    | 'riskTier'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cultivationLicenses: CultivationLicense.ObjectSet;
-    readonly farmLots: $SingleLinkAccessor<FarmLot>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0128ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CategoryCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly categoryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CategoryName'
+     *   display name: 'ConceptNodeId'
      */
-    readonly categoryName: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +58,15 @@ export namespace CropCategory {
     /**
      *   property status: active
      *
-     *   display name: 'Description'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly description: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,15 +82,33 @@ export namespace CropCategory {
     /**
      *   property status: active
      *
-     *   display name: 'IsControlled'
+     *   display name: 'MappingRelation'
      */
-    readonly isControlled: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskTier'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly riskTier: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace CropCategory {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CropCategory, CropCategory.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0128CrosswalkEdge, Isic0128CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CropCategory.Props = keyof CropCategory.Props,
-  > = $Osdk.Instance<CropCategory, OPTIONS, K>;
+    K extends keyof Isic0128CrosswalkEdge.Props = keyof Isic0128CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0128CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CropCategory.Props = keyof CropCategory.Props,
+    K extends keyof Isic0128CrosswalkEdge.Props = keyof Isic0128CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CropCategory extends $ObjectTypeDefinition {
+export interface Isic0128CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CropCategory';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0128CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CropCategory.ObjectSet;
-    props: CropCategory.Props;
-    linksType: CropCategory.Links;
-    strictProps: CropCategory.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CropCategory';
-    description: 'Classification of crop type within ISIC 0128, distinguishing non-controlled spice/aromatic crops from licit drug/pharmaceutical-precursor crops.';
-    displayName: 'Crop Category';
+    objectSet: Isic0128CrosswalkEdge.ObjectSet;
+    props: Isic0128CrosswalkEdge.Props;
+    linksType: Isic0128CrosswalkEdge.Links;
+    strictProps: Isic0128CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0128CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0128 concepts to external registries.';
+    displayName: 'ISIC-0128 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface CropCategory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cultivationLicenses: $ObjectMetadata.Link<CultivationLicense, true>;
-      farmLots: $ObjectMetadata.Link<FarmLot, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic0128ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CategoryCode'
+       *   display name: 'CanonicalTargetId'
        */
-      categoryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CategoryName'
+       *   display name: 'ConceptNodeId'
        */
-      categoryName: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,21 +193,15 @@ export interface CropCategory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Description'
+       *   display name: 'CrosswalkEdgeId'
        */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +217,33 @@ export interface CropCategory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsControlled'
+       *   display name: 'MappingRelation'
        */
-      isControlled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskTier'
+       *   display name: 'OntologyVerificationState'
        */
-      riskTier: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface CropCategory extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CropCategory';
+    rid: 'ri.Isic0128CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CropCategory = {
+export const Isic0128CrosswalkEdge = {
   type: 'object',
-  apiName: 'CropCategory',
+  apiName: 'Isic0128CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CropCategory',
+    rid: 'ri.Isic0128CrosswalkEdge',
   },
-} satisfies CropCategory & { internalDoNotUseMetadata: { rid: string } } as CropCategory;
+} satisfies Isic0128CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0128CrosswalkEdge;
