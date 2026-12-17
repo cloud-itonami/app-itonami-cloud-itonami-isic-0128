@@ -1,5 +1,3 @@
-export { flagDiversionRisk } from './actions/flagDiversionRisk.js';
-export { logHarvestRecord } from './actions/logHarvestRecord.js';
-export { proposeFieldOperation } from './actions/proposeFieldOperation.js';
-export { registerFarmLot } from './actions/registerFarmLot.js';
-export { trackLicenseExpiry } from './actions/trackLicenseExpiry.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
